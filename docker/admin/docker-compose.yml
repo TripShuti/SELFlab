@@ -152,19 +152,17 @@ services:
       # Пароль шифрування репозиторію — вводиться при створенні репо в UI,
       # без нього бекапи неможливо відновити
       - KOPIA_PASSWORD=${KOPIA_PASSWORD}
+
     volumes:
-      - ${KOPIA_CONFIG:-/home/trip/kopia/config}:/app/config
-      - ${KOPIA_CACHE:-/home/trip/kopia/cache}:/app/cache
-      - ${KOPIA_LOGS:-/home/trip/kopia/logs}:/app/logs
-      # Сховище — Cloudflare R2 (S3, креденшали вшиті в repository.config).
-      # Старий gdrive-архів через rclone більше не підключений.
-      # Джерела для бекапу (read-only) - тільки потрібні сервіси
-      - ${VAULTWARDEN_DATA:-/home/trip/vaultwarden}:/sources/vaultwarden:rw
-      - ${HOMEPAGE_CONFIG:-/home/trip/homepage}:/sources/homepage:rw
-      - ${SEARXNG_CONFIG:-/home/trip/searxng}:/sources/searxng:rw
-      - ${PSNSELF_CONFIG:-/home/trip/.config/psnself}:/sources/psnself:rw
-      - ${SELFWISHES_DATA:-/opt/selfwishes/data}:/sources/selfwishes:rw
-      # selfbase (named volumes з іншого стеку, тому external внизу)
+      - /home/trip/kopia/config:/app/config
+      - /home/trip/kopia/cache:/app/cache
+      - /home/trip/kopia/logs:/app/logs
+      - /home/trip/vaultwarden:/sources/vaultwarden:rw
+      - /home/trip/homepage:/sources/homepage:rw
+      - /home/trip/searxng:/sources/searxng:rw
+      - /home/trip/.config/psnself:/sources/psnself:rw
+      - /opt/selfwishes/data:/sources/selfwishes:rw
+      - /home/trip/immich-app/upload/upload:/sources/immich-media:ro
       - selfbase_garage-data:/sources/selfbase-garage-data:rw
       - selfbase_garage-meta:/sources/selfbase-garage-meta:rw
       - selfbase_spacetimedb-data:/sources/selfbase-spacetimedb-data:rw
