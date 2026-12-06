@@ -71,7 +71,7 @@ services:
     restart: unless-stopped
 
   glances:
-    image: nicolargo/glances:latest
+    image: nicolargo/glances:ubuntu-4.5.10-full
     container_name: ${GLANCES_CONTAINER_NAME:-glances}
     environment:
       # REST API без веб-UI (живить віджет системного моніторингу в homepage)
