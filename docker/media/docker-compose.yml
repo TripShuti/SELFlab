@@ -12,7 +12,7 @@ services:
     restart: unless-stopped
 
   qbittorrent:
-    image: lscr.io/linuxserver/qbittorrent:5.3.1-libtorrentv1@sha256:0771e3094af7574527de2812e6ca36daaf3bccfc985d8ecd6c069b7017945cbd
+    image: linuxserver/qbittorrent:5.3.1-libtorrentv1@sha256:0771e3094af7574527de2812e6ca36daaf3bccfc985d8ecd6c069b7017945cbd
     container_name: qbittorrent
     environment:
       - PUID=${PUID:-1000}
